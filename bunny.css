@@ -20,6 +20,8 @@ h1 { font: 36px/40px Bunny, monospace; margin-bottom: 18px; text-shadow: 2px 2px
 h2 { font: 18px/27px Bunny, monospace; margin: 27px 0 9px; background: var(--k); color: var(--w); padding: 2px 9px; }
 p + p { margin-top: 14px; }
 .saluta { float: right; width: 96px; height: 112px; margin: 0 0 9px 18px; }
+.foto { display: block; width: 100%; height: auto; border: 4px solid var(--k); margin: 0 0 14px; image-rendering: auto; }
+.largo + .foto { max-width: 1008px; margin: 27px auto 0; }
 .gioco { display: grid; grid-template-columns: 152px 1fr; grid-template-rows: auto 1fr; gap: 3px 18px; margin-top: 24px; }
 .gioco img { width: 152px; height: 96px; border: 4px solid var(--k); grid-row: 1 / 3; }
 h3 { font: 18px/27px Bunny, monospace; }

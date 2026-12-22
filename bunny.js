@@ -3,13 +3,14 @@ const $ = s => document.querySelector(s), t = k => TESTI[L][k];
 const pag = ["home", "giochi", "trucchi", "chi", "collaudo"];
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e };
 const par = (box, txt) => txt.split("\n\n").forEach(p => box.append(el("p", "", p)));
+const foto = src => { const i = el("img", "foto"); i.alt = ""; i.src = src; return i };
 const ora = new Date().getHours(), notte = ora >= 21 || ora < 7;
 
 const vista = {
   home(m) {
     const i = el("img", "saluta"); i.alt = ""; i.src = notte ? "img/bunny_cap.png" : "img/bunny_hi.png"; m.append(i);
     m.append(el("h1", "", t("home.titolo"))); par(m, t("home.testo"));
-    t("blog.elenco").forEach(([titolo, testo]) => { const a = el("article", "pezzo"); a.append(el("h2", "", titolo)); par(a, testo); m.append(a) });
+    t("blog.elenco").forEach(([titolo, testo], i) => { const a = el("article", "pezzo"); a.append(el("h2", "", titolo)); if (!i) a.append(foto(t("blog.disegno"))); par(a, testo); m.append(a) });
   },
   giochi(m) {
     m.append(el("h1", "", t("giochi.titolo"))); par(m, t("giochi.testo"));
@@ -33,7 +34,7 @@ const vista = {
       m.append(el("h1", "", r.titolo)); par(m, r.testo);
       r.colonne.forEach(x => hr.append(el("th", "", x))); h.append(hr);
       r.righe.forEach(q => { const tr = el("tr"); q.forEach((x, i) => { const td = el("td", "", x); td.dataset.c = r.colonne[i]; tr.append(td) }); c.append(tr) });
-      tb.append(h, c); w.append(tb); m.append(w);
+      tb.append(h, c); w.append(tb); m.append(w, foto(r.foto));
       const giu = el("a", "giu"); giu.href = L === "it" ? "sotto/" : "under/"; giu.setAttribute("aria-label", ". . .");
       SEGNI.porta.forEach(i => { const s = el("i", "s"); s.style.setProperty("--i", i); giu.append(s) });
       m.append(giu); return;
