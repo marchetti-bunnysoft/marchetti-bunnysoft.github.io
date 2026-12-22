@@ -34,5 +34,5 @@ muro();
 
 function scena(r) {
   $("#muro").hidden = true; $("#scena").hidden = false; $("#quadro").style.backgroundImage = `url(${r.sfondo})`;
-  $("#testo").replaceChildren(...r.testo.map((x, i) => { const p = document.createElement("p"); p.textContent = x; p.style.animationDelay = 1 + i * 2.5 + "s"; return p }));
+  $("#testo").replaceChildren(...r.testo.map((x, i) => { const p = document.createElement("p"); p.append(...x.split("_").map((q, n) => { if (n % 2 === 0) return q; const u = document.createElement("u"); u.textContent = q; return u })); p.style.animationDelay = 1 + i * 2.5 + "s"; return p }));
 }

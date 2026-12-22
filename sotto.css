@@ -22,6 +22,7 @@ body { background: var(--k); color: var(--w); image-rendering: pixelated; font: 
 #quadro { width: calc(192px * var(--s)); height: calc(108px * var(--s)); background: 0 0 / 100% 100%; position: relative; overflow: hidden; }
 #testo { width: min(calc(192px * var(--s)), 100%); padding: 0 14px; }
 #testo p { opacity: 0; animation: viene 1.6s steps(8) forwards; }
+#testo u { text-decoration: none; padding-bottom: 9px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 9' preserveAspectRatio='none'%3E%3Cpath d='M1 4C22 1 40 5 58 3S88 2 99 3M97 6C74 5 50 8 30 6S9 7 4 8' fill='none' stroke='%23ff5c9e' stroke-width='2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 100% / 100% 9px no-repeat; }
 #testo p + p { margin-top: 18px; }
 @keyframes viene { to { opacity: 1 } }
 @media (max-width: 800px) { :root { --s: 3; } }

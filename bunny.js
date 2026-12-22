@@ -4,6 +4,14 @@ const pag = ["home", "giochi", "trucchi", "chi", "collaudo"];
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e };
 const par = (box, txt) => txt.split("\n\n").forEach(p => box.append(el("p", "", p)));
 const foto = src => { const i = el("img", "foto"); i.alt = ""; i.src = src; return i };
+// la foto al buio: il mouse, o il dito, fa da torcia
+const torcia = (buio, luce) => {
+  const d = el("div", "torcia"), a = foto(buio), b = foto(luce);
+  const punta = (x, y) => { b.style.setProperty("--x", x + "%"); b.style.setProperty("--y", y + "%") };
+  d.append(a, b); punta(9, 88);
+  d.onpointermove = d.onpointerdown = e => { const r = d.getBoundingClientRect(); punta((e.clientX - r.left) / r.width * 100, (e.clientY - r.top) / r.height * 100) };
+  return d;
+};
 const ora = new Date().getHours(), notte = ora >= 21 || ora < 7;
 
 const vista = {
@@ -34,10 +42,8 @@ const vista = {
       m.append(el("h1", "", r.titolo)); par(m, r.testo);
       r.colonne.forEach(x => hr.append(el("th", "", x))); h.append(hr);
       r.righe.forEach(q => { const tr = el("tr"); q.forEach((x, i) => { const td = el("td", "", x); td.dataset.c = r.colonne[i]; tr.append(td) }); c.append(tr) });
-      tb.append(h, c); w.append(tb); m.append(w, foto(r.foto));
-      const giu = el("a", "giu"); giu.href = L === "it" ? "sotto/" : "under/"; giu.setAttribute("aria-label", ". . .");
-      SEGNI.porta.forEach(i => { const s = el("i", "s"); s.style.setProperty("--i", i); giu.append(s) });
-      m.append(giu); return;
+      tb.append(h, c); w.append(tb); m.append(w, torcia(r.foto, r.luce));
+      return;
     }
     m.append(el("h1", "", t("collaudo.titolo"))); par(m, t("collaudo.testo"));
     const f = el("form"), lab = el("label", "", t("collaudo.numero")), n = el("input"), es = el("p");
