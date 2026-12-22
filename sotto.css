@@ -1,0 +1,38 @@
+@font-face { font-family: Bunny; src: url(img/bunny.ttf); }
+:root { --k: #120c16; --p: #ff5c9e; --w: #f7f1ea; --s: 4; }
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+body { background: var(--k); color: var(--w); image-rendering: pixelated; font: 18px/29px Bunny, monospace; -webkit-font-smoothing: none; }
+#muro { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 38px; padding: 24px 10px; }
+#muro.sbagliato #scritto { animation: no .4s steps(6); }
+@keyframes no { 0%, 100% { transform: none } 20%, 60% { transform: translateX(-12px) } 40%, 80% { transform: translateX(12px) } }
+.s { display: inline-block; width: calc(9px * var(--g)); height: calc(9px * var(--g)); overflow: hidden; background: currentColor; image-rendering: pixelated;
+  -webkit-mask: url(img/segni.png) calc(var(--i) * -9px * var(--g)) 0 / calc(234px * var(--g)) calc(9px * var(--g)); mask: url(img/segni.png) calc(var(--i) * -9px * var(--g)) 0 / calc(234px * var(--g)) calc(9px * var(--g)); }
+#scritto { --g: 5; color: var(--p); display: flex; flex-wrap: wrap; justify-content: center; gap: 22px 45px; padding: 0 9px; }
+#scritto span { display: flex; gap: 9px; }
+#scritto b { width: 54px; height: 59px; padding: 4px; border-bottom: 5px solid var(--p); }
+#tasti { --g: 4; display: grid; grid-template-columns: repeat(7, 63px); gap: 8px; }
+#tasti button { background: none; border: 2px solid var(--p); color: var(--w); height: 63px; padding: 0; display: grid; place-items: center; cursor: pointer; font: 36px Bunny, monospace; touch-action: manipulation; }
+#tasti button:hover, #tasti button:focus-visible { background: var(--p); color: var(--k); outline: 0; }
+#tasti button:active { background: var(--w); color: var(--k); }
+#lingue { display: flex; gap: 22px; }
+#lingue button { background: none; border: 0; color: var(--p); padding: 9px; font: inherit; cursor: pointer; }
+#lingue .qui { color: var(--w); text-decoration: underline; }
+#scena { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 27px; padding: 18px 0; }
+#quadro { width: calc(192px * var(--s)); height: calc(108px * var(--s)); background: 0 0 / 100% 100%; position: relative; overflow: hidden; }
+#testo { width: min(calc(192px * var(--s)), 100%); padding: 0 14px; }
+#testo p { opacity: 0; animation: viene 1.6s steps(8) forwards; }
+#testo p + p { margin-top: 18px; }
+@keyframes viene { to { opacity: 1 } }
+@media (max-width: 800px) { :root { --s: 3; } }
+@media (max-width: 590px) {
+  :root { --s: 2; }
+  #muro { gap: 28px; }
+  #scritto { --g: 4; gap: 16px 30px; } #scritto span { gap: 5px; } #scritto b { width: 40px; height: 45px; padding: 2px; }
+  #tasti { grid-template-columns: repeat(6, 54px); gap: 6px; } #tasti button { height: 54px; }
+}
+@media (min-width: 1200px) and (min-height: 860px) { :root { --s: 5; } #testo { font-size: 27px; line-height: 40px; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } #testo p { opacity: 1; } }
+html:not(.dentro) #sito, html:not(.dentro) #muro { display: none; }
+#fuori { position: fixed; inset: 0; margin: auto; width: 288px; height: 226px; background: var(--k); color: var(--p); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; }
+#fuori img { width: 96px; height: 112px; }
