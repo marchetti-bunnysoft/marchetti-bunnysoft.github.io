@@ -1,0 +1,24 @@
+/* Carattere: Special Elite, di Astigmatic, licenza Apache 2.0 */
+@font-face { font-family: Macchina; src: url(img/carta.ttf); }
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; padding: 40px 14px;
+  background: #1d1a1b radial-gradient(ellipse at 50% 35%, #3b3536, #131112 75%) fixed; font-family: Macchina, "Courier New", monospace; }
+/* il foglio: grana, due pieghe e i bordi un po' ingialliti */
+#carta { position: relative; width: min(760px, 100%); padding: 96px 84px 150px 104px; color: #2a2623; font-size: 20px; line-height: 34px; transform: rotate(-.5deg);
+  background: linear-gradient(#0000 33.2%, #00000017 33.3%, #ffffff40 33.5%, #0000 34.4%), linear-gradient(#0000 66.5%, #00000014 66.6%, #ffffff40 66.8%, #0000 67.7%),
+    radial-gradient(ellipse at center, #0000 60%, #8a6a3a2e), #ece4d2;
+  box-shadow: 0 1px 2px #0008, 0 22px 60px #000b; }
+#carta::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .2; mix-blend-mode: multiply;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E"); }
+#carta p + p { margin-top: 34px; }
+/* cancellata a penna, ma si legge ancora */
+#carta s { position: relative; text-decoration: none; white-space: nowrap; }
+#carta s::after { content: ""; position: absolute; left: -7px; right: -9px; top: -5px; height: 26px; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 26' preserveAspectRatio='none'%3E%3Cpath d='M2 15C26 10 47 15 71 11S105 9 118 11C96 14 70 15 45 17S16 19 8 20' fill='none' stroke='%231d2f7a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' opacity='.85' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
+#lingue { display: flex; gap: 22px; }
+#lingue button { background: none; border: 0; padding: 8px; color: #8f8684; font: 15px Macchina, monospace; cursor: pointer; }
+#lingue .qui { color: #d8cfc4; text-decoration: underline; }
+@media (max-width: 640px) { body { padding: 18px 8px; } #carta { padding: 54px 26px 84px 32px; font-size: 17px; line-height: 29px; } #carta p + p { margin-top: 29px; } #carta s::after { height: 22px; } }
+#fuori { width: 288px; height: 226px; margin: auto; background: #120c16; color: #ff5c9e; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; }
+#fuori img { width: 96px; height: 112px; image-rendering: pixelated; }
