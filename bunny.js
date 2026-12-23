@@ -26,6 +26,8 @@ const vista = {
       const g = el("div", "gioco"), im = el("img");
       im.src = "img/game" + (i + 1) + ".png"; im.alt = "";
       g.append(im, el("h3", "", (i + 1) + ". " + n), el("p", "", d)); m.append(g);
+      // sotto ai Blocchi un segno dell'alfabeto di Lino, senza spiegazioni: porta alla pagina dei simboli
+      if (i === 2) { const a = el("a", "segno"); a.href = L === "it" ? "sotto/" : "under/"; a.style.setProperty("--i", SEGNI.firma); a.setAttribute("aria-label", SEGNI.firma + 1); g.append(a) }
     });
   },
   trucchi(m) {
